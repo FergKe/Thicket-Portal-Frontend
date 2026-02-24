@@ -1,0 +1,14 @@
+"use client"
+import Navbar from "../Components/Navbar";
+import JobLists from "./Components/jobLists";
+
+export default function Jobs () {
+    return (
+        <main
+            className="flex flex-col w-full min-h-full bg-background"
+        >
+            <Navbar />
+            <JobLists />
+        </main>
+    )
+}
