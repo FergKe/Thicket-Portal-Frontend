@@ -1,19 +1,21 @@
 "use client"
 
-import { useEffect } from "react";
+
 import useProfileStore from "../Stores/useProfileStore";
 import { Profile } from "../Types/types";
 import Navbar from "./Components/Navbar";
+import ProfileDisplay from "./Components/ProfileDisplay";
 
 export default function Managers () {
-    const profile = useProfileStore((state) => state.profile) as Profile;
+    const profile = useProfileStore((state) => state.profile) as Profile
+    console.log(profile)
 
     return (
         <main
-            className="flex flex-col w-full min-h-full bg-background"
+            className="flex flex-col w-full min-h-screen bg-background"
         >
             <Navbar />
-            <h1>{profile.username}</h1>
+            <ProfileDisplay profile={profile} />
         </main>
     );
 };

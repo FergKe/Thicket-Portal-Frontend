@@ -5,7 +5,7 @@ import InProgressList from "./InProgessList"
 import CompletedList from "./CompletedList";
 import { useEffect } from "react";
 import useJobsStore from "@/app/Stores/useJobsStore";
-import NewJobButton from "../create/Components/NewJobButton";
+import NewJobButton from "./NewJobButton";
 
 export default function JobList () {
     const jobs = useJobsStore((state) => state.jobs);

@@ -9,6 +9,7 @@ import { loginSchema, type LoginData } from "@/app/Schemas/schemas";
 
 import { useRouter } from "next/navigation";
 import useProfileStore from "@/app/Stores/useProfileStore";
+import { Profile, resProfile } from "@/app/Types/types";
 
 export default function LoginFormManager () {
     const router = useRouter()
@@ -33,14 +34,14 @@ export default function LoginFormManager () {
                 },
                 body: JSON.stringify(data),
             });
-            const result = await response.json();
+            const result: resProfile = await response.json();
             
             if ( !result.ok ) {
                 throw new Error(result.message)
             } 
 
-            localStorage.setItem("token", result.token)
-            setProfile(result.user);
+            localStorage.setItem("token", result.token as string)
+            setProfile(result.user as Profile);
             router.push("/managers");
         } catch ( error ) {
             console.log(error)

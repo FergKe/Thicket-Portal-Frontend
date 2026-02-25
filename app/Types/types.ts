@@ -89,11 +89,19 @@ export type PlantStore = {
 // <---Profile Types--->
 export type Profile = {
     _id: string;
-    username: string;
+    username?: string;
     email: string;
     phoneNumber?: string;
     role: "manager" | "planter" | "teamLead";
 };
+
+export type resProfile = {
+    ok: boolean;
+    user?: Profile;
+    message?: string;
+    token?: string;
+}
+
 
 export type ProfileStore = {
     profile: Profile | null;
