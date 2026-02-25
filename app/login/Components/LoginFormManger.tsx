@@ -8,9 +8,13 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema, type LoginData } from "@/app/Schemas/schemas";
 
 import { useRouter } from "next/navigation";
+import useProfileStore from "@/app/Stores/useProfileStore";
 
 export default function LoginFormManager () {
     const router = useRouter()
+    const profile = useProfileStore((state) => state.profile);
+    const setProfile = useProfileStore((state) => state.setProfile);
+
     const form = useForm<LoginData>({
         resolver: zodResolver(loginSchema),
         defaultValues: {
@@ -36,6 +40,7 @@ export default function LoginFormManager () {
             } 
 
             localStorage.setItem("token", result.token)
+            setProfile(result.user);
             router.push("/managers");
         } catch ( error ) {
             console.log(error)

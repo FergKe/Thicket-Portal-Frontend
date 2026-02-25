@@ -4,7 +4,7 @@ import { type ProfileStore, type Profile } from '../Types/types';
 const useProfileStore = create<ProfileStore>((set) => ({
     profile: null,
     setProfile: (profile: Profile | null) => set({ profile }),
-    fetchProfile: async () => {
+    fetchManagerProfile: async () => {
         try {
             const token = localStorage.getItem("token");
             if (!token) {
@@ -12,7 +12,7 @@ const useProfileStore = create<ProfileStore>((set) => ({
                 return;
             }
 
-            const response = await fetch("http://localhost:3002/api/user/profile", {
+            const response = await fetch("http://localhost:3002/api/user/me/", {
                 headers: {
                     "Authorization": `Bearer ${token}`
                 }

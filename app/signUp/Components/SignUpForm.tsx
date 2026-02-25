@@ -6,8 +6,14 @@ import { Input } from "@/components/ui/input";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signUpSchema, type SignUpData } from "@/app/Schemas/schemas";
+import { useRouter } from "next/navigation";
+import useProfileStore from "@/app/Stores/useProfileStore";
 
 export default function SignUpForm () {
+    const router = useRouter()
+    const profile = useProfileStore((state) => state.profile);
+    const setProfile = useProfileStore((state) => state.setProfile);
+
     const form = useForm<SignUpData>({
         resolver: zodResolver(signUpSchema),
         defaultValues: {
@@ -18,8 +24,30 @@ export default function SignUpForm () {
         },
     });
 
-    const onSubmit = (data: SignUpData) => {
+    const onSubmit = async (data: SignUpData) => {
         console.log("Sign up form data:", data);
+        try {
+            const response = await fetch("http://localhost:3002/api/user/signup/manager", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(data),
+            });
+            const result = await response.json();
+            
+            if ( !result.ok ) {
+                throw new Error(result.message)
+            }
+
+            localStorage.setItem("token", result.token)
+            setProfile(result.user);
+            console.log(profile)
+
+            router.push("/managers");
+        } catch ( error ) {
+            console.log(error)
+        }
     };
 
     return (

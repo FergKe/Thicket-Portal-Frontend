@@ -7,9 +7,12 @@ import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema, type LoginData } from "@/app/Schemas/schemas";
 import { useRouter } from "next/navigation";
+import useProfileStore from "@/app/Stores/useProfileStore";
 
 export default function LoginFormPlanter () {
     const router = useRouter()
+    const profile = useProfileStore((state) => state.profile);
+    const setProfile = useProfileStore((state) => state.setProfile);
     const form = useForm<LoginData>({
         resolver: zodResolver(loginSchema),
         defaultValues: {
@@ -20,7 +23,6 @@ export default function LoginFormPlanter () {
 
     const onSubmit = async (data: LoginData) => {
         console.log("Planter login data:", data);
-        console.log("Login form data:", data);
         try {
             const response = await fetch("http://localhost:3002/api/user/login", {
                 method: "POST",
@@ -36,6 +38,7 @@ export default function LoginFormPlanter () {
             } 
 
             localStorage.setItem("token", result.token)
+            setProfile(result.user);
             router.push("/planter");
         } catch ( error ) {
             console.log(error)
