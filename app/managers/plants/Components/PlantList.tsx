@@ -19,7 +19,7 @@ export default function PlantList () {
             className="min-h-full px-6 mt-4 flex flex-col items-center w-full"
         >
             <h1
-                className="text-xl font-bold text-center mb-4"
+                className="text-2xl font-bold text-center mb-4"
             >
                 Plants
             </h1>

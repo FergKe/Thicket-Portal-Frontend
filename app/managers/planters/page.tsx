@@ -1,4 +1,5 @@
 "use client"
+
 import Navbar from "../Components/Navbar";
 import PlanterList from "./Components/PlanterList";
 

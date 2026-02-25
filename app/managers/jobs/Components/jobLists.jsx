@@ -23,6 +23,11 @@ export default function JobList () {
         <div
             className="min-h-full px-6 mt-4 flex flex-col items-center w-full"
         >
+            <h1
+                className="text-2xl font-bold text-center mb-4"
+            >
+                Jobs
+            </h1>
             <Tabs
                 defaultValue="inProgress"
                 className="w-full"

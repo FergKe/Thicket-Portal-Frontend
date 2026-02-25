@@ -2,6 +2,7 @@ import usePlanterStore from "@/app/Stores/usePlanterStore"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { useEffect } from "react"
 import TableMenu from "./TableMenu"
+import NewPlanterButton from "./NewPlanterButton";
 
 
 export default function PlanterList () {
@@ -17,6 +18,12 @@ export default function PlanterList () {
         <div
             className="min-h-full px-6 mt-4 flex flex-col items-center w-full"
         >
+            <h1
+                className="text-2xl font-bold text-center mb-4"
+            >
+                Planters
+            </h1>
+            <NewPlanterButton />
             <Table>
                 <TableHeader>
                     <TableRow>
