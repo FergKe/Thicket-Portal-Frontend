@@ -18,7 +18,6 @@ export default function CreateJobForm () {
     const fetchPlanters = usePlanterStore((state) => state.fetchPlanters);
     const [planterItems, setPlanterItems] = useState<PlanterItem[]>([]);
     const Anchor = useComboboxAnchor()
-    const teamLeadAnchor = useComboboxAnchor()
 
 
     useEffect(() => {

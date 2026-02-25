@@ -27,8 +27,12 @@ export default function TableMenu ({id}:{id:string}) {
                         View
                     </Link>
                 </DropdownMenuItem>
-                <DropdownMenuItem>
-                    Edit
+                <DropdownMenuItem asChild>
+                    <Link
+                        href={`/managers/jobs/${id}/edit`}
+                    >
+                        Edit
+                    </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem

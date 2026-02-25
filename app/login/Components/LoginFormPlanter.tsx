@@ -1,32 +1,100 @@
+"use client"
+
 import { Button } from "@/components/ui/button";
-import { Field, FieldGroup, FieldLabel, FieldSet } from "@/components/ui/field";
+import { Field, FieldError, FieldGroup, FieldLabel, FieldSet } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { useForm, Controller } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { loginSchema, type LoginData } from "@/app/Schemas/schemas";
+import { useRouter } from "next/navigation";
 
 export default function LoginFormPlanter () {
+    const router = useRouter()
+    const form = useForm<LoginData>({
+        resolver: zodResolver(loginSchema),
+        defaultValues: {
+            email: "",
+            password: "",
+        },
+    });
+
+    const onSubmit = async (data: LoginData) => {
+        console.log("Planter login data:", data);
+        console.log("Login form data:", data);
+        try {
+            const response = await fetch("http://localhost:3002/api/user/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(data),
+            });
+            const result = await response.json();
+            
+            if ( !result.ok ) {
+                throw new Error(result.message)
+            } 
+
+            localStorage.setItem("token", result.token)
+            router.push("/planter");
+        } catch ( error ) {
+            console.log(error)
+        }
+    };
 
     return (
-        <form action="">
+        <form onSubmit={form.handleSubmit(onSubmit)}>
             <FieldSet>
                 <FieldGroup>
-                    <Field>
-                        <FieldLabel
-                            htmlFor="email"
-                            className="text-primary"
-                        >
-                            Email
-                        </FieldLabel>
-                        <Input id="email" type="email" placeholder="Email" />
-                    </Field>
-                    <Field>
-                        <FieldLabel
-                            htmlFor="password"
-                            className="text-primary mb-"
-                        >
-                            Password
-                        </FieldLabel>
-                        <Input id="password" type="password" placeholder="Password" />
-                    </Field>
-                    <Button>
+                    <Controller
+                        name="email"
+                        control={form.control}
+                        render={({ field, fieldState }) => (
+                            <Field data-invalid={fieldState.invalid}>
+                                <FieldLabel
+                                    htmlFor="email"
+                                    className="text-primary"
+                                >
+                                    Email
+                                </FieldLabel>
+                                <Input 
+                                    {...field}
+                                    id="email" 
+                                    type="email" 
+                                    placeholder="Email" 
+                                />
+                                {fieldState.invalid && (
+                                    <FieldError errors={[fieldState.error]} />
+                                )}
+                            </Field>
+                        )}
+                    />
+                    
+                    <Controller
+                        name="password"
+                        control={form.control}
+                        render={({ field, fieldState }) => (
+                            <Field data-invalid={fieldState.invalid}>
+                                <FieldLabel
+                                    htmlFor="password"
+                                    className="text-primary"
+                                >
+                                    Password
+                                </FieldLabel>
+                                <Input 
+                                    {...field}
+                                    id="password" 
+                                    type="password" 
+                                    placeholder="Password" 
+                                />
+                                {fieldState.invalid && (
+                                    <FieldError errors={[fieldState.error]} />
+                                )}
+                            </Field>
+                        )}
+                    />
+
+                    <Button type="submit" className="w-full">
                         Login Planter
                     </Button>
                 </FieldGroup>

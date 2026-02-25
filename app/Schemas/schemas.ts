@@ -21,3 +21,11 @@ export const createJobSchema = z.object({
 });
 
 export type CreateJobData = z.infer<typeof createJobSchema>;
+
+
+export const loginSchema = z.object({
+    password: z.string().min(8).max(30).regex(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/),
+    email: z.string().email(),
+});
+
+export type LoginData = z.infer<typeof loginSchema>;
