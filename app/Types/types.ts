@@ -85,3 +85,20 @@ export type PlantStore = {
     fetchPlant: (id: string) => Promise<void>
 }
 
+
+// <---Profile Types--->
+export type Profile = {
+    _id: string;
+    username: string;
+    email: string;
+    phoneNumber?: string;
+    role: "manager" | "planter" | "teamLead";
+};
+
+export type ProfileStore = {
+    profile: Profile | null;
+    setProfile: (profile: Profile | null) => void;
+    fetchProfile: () => Promise<void>;
+    clearProfile: () => void;
+};
+
