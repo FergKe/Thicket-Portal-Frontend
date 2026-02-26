@@ -1,20 +1,59 @@
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
+"use client"
+
+import { 
+    AlertDialog, 
+    AlertDialogCancel, 
+    AlertDialogContent, 
+    AlertDialogDescription, 
+    AlertDialogFooter, 
+    AlertDialogHeader, 
+    AlertDialogTitle, 
+    AlertDialogTrigger 
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { Field, FieldLabel } from "@/components/ui/field";
+import { Field, FieldLabel, FieldError } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Plus } from "lucide-react";
-import Link from "next/link";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { newPlanterRequestSchema, NewPlanterRequestData } from "@/app/Schemas/schemas";
+import { useState } from "react";
 
 
 export default function NewPlanterButton () {
+    const [open, setOpen] = useState(false);
+    const {
+        register,
+        handleSubmit,
+        reset,
+        formState: { errors },
+    } = useForm<NewPlanterRequestData>({
+        resolver: zodResolver(newPlanterRequestSchema),
+        defaultValues: {
+            email: "",
+        },
+    });
+
+    const onSubmit = (data: NewPlanterRequestData) => {
+        console.log("Planter registration request data:", data);
+        reset();
+        setOpen(false);
+    };
+
+    const handleOpenChange = (newOpen: boolean) => {
+        setOpen(newOpen);
+        if (!newOpen) {
+            reset();
+        }
+    }
 
     return (
-        <AlertDialog>
+        <AlertDialog open={open} onOpenChange={handleOpenChange}>
             <AlertDialogTrigger asChild>
                 <Button
                     className="mb-4 self-end"
                     variant={'outline'}
-                    asChild
+                    size={'icon'}
                 >
                     <Plus 
                         className="size-6"
@@ -22,23 +61,27 @@ export default function NewPlanterButton () {
                 </Button>
             </AlertDialogTrigger>
             <AlertDialogContent>
-                <AlertDialogHeader>
-                    <AlertDialogTitle>Send new planter a request to register.</AlertDialogTitle>
-                    <AlertDialogDescription>
-                        Send new planter a request to register. Enter planters email to send a request to register.
-                    </AlertDialogDescription>
-                    <Field>
-                        <FieldLabel>Email</FieldLabel>
-                        <Input
-                            type="email"
-                            placeholder="Enter planter email"
-                        />
-                    </Field>
-                </AlertDialogHeader>
-                <AlertDialogFooter>
-                    <AlertDialogCancel>Cancel</AlertDialogCancel>
-                    <AlertDialogAction>Send</AlertDialogAction>
-                </AlertDialogFooter>
+                <form onSubmit={handleSubmit(onSubmit)}>
+                    <AlertDialogHeader>
+                        <AlertDialogTitle>Send new planter a request to register.</AlertDialogTitle>
+                        <AlertDialogDescription>
+                            Send new planter a request to register. Enter planters email to send a request to register.
+                        </AlertDialogDescription>
+                        <Field className="mt-4">
+                            <FieldLabel>Email</FieldLabel>
+                            <Input
+                                {...register("email")}
+                                type="email"
+                                placeholder="Enter planter email"
+                            />
+                            <FieldError errors={[errors.email]} />
+                        </Field>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter className="mt-6">
+                        <AlertDialogCancel type="button">Cancel</AlertDialogCancel>
+                        <Button type="submit">Send</Button>
+                    </AlertDialogFooter>
+                </form>
             </AlertDialogContent>
         </AlertDialog>
     )

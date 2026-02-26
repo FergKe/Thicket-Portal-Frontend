@@ -53,3 +53,10 @@ export const registerPlanterSchema = z.object({
 });
 
 export type RegisterPlanterData = z.infer<typeof registerPlanterSchema>;
+
+
+export const newPlanterRequestSchema = z.object({
+    email: z.string().email(),
+});
+
+export type NewPlanterRequestData = z.infer<typeof newPlanterRequestSchema>;
