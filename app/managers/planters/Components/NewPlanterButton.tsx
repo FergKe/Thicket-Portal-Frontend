@@ -34,10 +34,25 @@ export default function NewPlanterButton () {
         },
     });
 
-    const onSubmit = (data: NewPlanterRequestData) => {
-        console.log("Planter registration request data:", data);
-        reset();
-        setOpen(false);
+    const onSubmit = async (data: NewPlanterRequestData) => {
+        try {
+            console.log("Planter registration request data:", data);
+            const sendEmail = await fetch("http://localhost:3002/api/user/createPlanter", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(data),
+            });
+            const result = await sendEmail.json();
+            console.log(result);
+            reset();
+            setOpen(false);
+        } catch ( error ) {
+            console.log(error)
+            reset();
+            setOpen(false);
+        }
     };
 
     const handleOpenChange = (newOpen: boolean) => {
