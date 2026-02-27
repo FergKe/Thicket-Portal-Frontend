@@ -62,3 +62,14 @@ export const newPlanterRequestSchema = z.object({
 });
 
 export type NewPlanterRequestData = z.infer<typeof newPlanterRequestSchema>;
+
+
+export const editProfileSchema = z.object({
+    username: z.string().min(3).max(30).optional().or(z.literal("")),
+    phoneNumber: z.string().min(10).max(15).optional().or(z.literal("")),
+}).refine((data) => data.username || data.phoneNumber, {
+    message: "You must change at least one field",
+    path: ["userName"],
+});
+
+export type EditProfileData = z.infer<typeof editProfileSchema>;
