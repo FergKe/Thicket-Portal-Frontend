@@ -24,10 +24,12 @@ export default function AuthChecker({ children }: { children: React.ReactNode })
                         "Content-Type": "application/json",
                     },
                 });
+                console.log(response)
 
                 if( response.ok ) {
                     const result = await response.json();
-                    setProfile(result.user);
+                    console.log(result)
+                    setProfile(result.profile);
                 } else {
                     setProfile(null);
                 };
