@@ -8,8 +8,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { registerPlanterSchema, type RegisterPlanterData } from "@/app/Schemas/schemas";
 import { useProjectParams } from "@/app/hooks/useProjectParams";
 import { useRouter } from "next/navigation";
+import useProfileStore from "@/app/Stores/useProfileStore";
+import { Profile } from "@/app/Types/types";
 
 export default function RegisterPlanterForm () {
+    const profile = useProfileStore((state) => state.profile);
+    const setProfile = useProfileStore((state) => state.setProfile);
     const id = useProjectParams()
     const router = useRouter()
     const form = useForm<RegisterPlanterData>({
@@ -24,15 +28,20 @@ export default function RegisterPlanterForm () {
 
     const onSubmit = async (data: RegisterPlanterData) => {
         try {
-            const registerPlanter = await fetch(`http://localhost:3002/api/user/registerPlanter/${id}`, {
+            const response = await fetch(`http://localhost:3002/api/user/registerPlanter/${id}`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",
                 },
+                credentials: "include",
                 body: JSON.stringify(data),
             });
-            const result = await registerPlanter.json();
-            console.log(result);
+            if (!response.ok) {
+                const error = await response.json();
+                throw new Error(error.message || "Sign upfailed");
+            }
+            const result = await response.json();
+            setProfile((result.user) as Profile);
             router.push("/planter");
         } catch ( error ) {
             console.log(error)
