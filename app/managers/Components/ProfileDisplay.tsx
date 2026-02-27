@@ -35,7 +35,7 @@ export default function ProfileDisplay({ profile }: ProfileDisplayProps) {
             </Label>
             <p
               className="text-lg text-primary font-semibold">
-                {profile.username || "N/A"}
+                {profile?.username || "N/A"}
               </p>
             <Label
               className="text-sm font-medium text-muted-foreground"

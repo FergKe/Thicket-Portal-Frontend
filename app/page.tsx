@@ -19,7 +19,7 @@ export default function Home() {
         <div
           className="flex flex-row gap-10"
         >
-          <Button asChild variant="login" size="lg">
+          <Button asChild size="lg">
             <Link href="/login">
               Login
             </Link>

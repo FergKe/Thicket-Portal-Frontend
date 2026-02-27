@@ -106,7 +106,7 @@ export type resProfile = {
 export type ProfileStore = {
     profile: Profile | null;
     setProfile: (profile: Profile | null) => void;
-    fetchManagerProfile: () => Promise<void>;
+    fetchProfile: () => Promise<void>;
     clearProfile: () => void;
 };
 

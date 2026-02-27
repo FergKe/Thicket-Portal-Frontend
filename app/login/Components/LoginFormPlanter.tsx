@@ -30,16 +30,15 @@ export default function LoginFormPlanter () {
                 headers: {
                     "Content-Type": "application/json",
                 },
+                credentials: "include",
                 body: JSON.stringify(data),
             });
-            const result: resProfile = await response.json();
-            
-            if ( !result.ok ) {
-                throw new Error(result.message)
-            } 
-
-            localStorage.setItem("token", result.token as string)
-            setProfile(result.user as Profile);
+           if (!response.ok) {
+                const error = await response.json();
+                throw new Error(error.message || "Login failed");
+            }
+            const result = await response.json();
+            setProfile((result.user) as Profile);
             router.push("/planter");
         } catch ( error ) {
             console.log(error)

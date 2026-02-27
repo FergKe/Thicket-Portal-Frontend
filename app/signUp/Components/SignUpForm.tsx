@@ -34,17 +34,14 @@ export default function SignUpForm () {
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify(data),
+                credentials: "include",
             });
-            const result: resProfile = await response.json();
-            
-            if ( !result.ok ) {
-                throw new Error(result.message)
+            if (!response.ok) {
+                const error = await response.json();
+                throw new Error(error.message || "Sign upfailed");
             }
-
-            localStorage.setItem("token", result.token as string)
-            setProfile(result.user as Profile);
-            console.log(profile)
-
+            const result = await response.json();
+            setProfile((result.user) as Profile);
             router.push("/managers");
         } catch ( error ) {
             console.log(error)
