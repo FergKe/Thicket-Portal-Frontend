@@ -2,11 +2,13 @@
 
 import { useEffect } from "react";
 import useProfileStore from "../Stores/useProfileStore";
+import { useRouter } from "next/navigation";
 
 
 export default function AuthChecker({ children }: { children: React.ReactNode }) {
     const profile = useProfileStore((state) => state.profile);
     const setProfile = useProfileStore((state) => state.setProfile);
+    const router = useRouter()
 
     useEffect(() => {
         const checkUser = async () => {
@@ -32,13 +34,15 @@ export default function AuthChecker({ children }: { children: React.ReactNode })
                     setProfile(result.profile);
                 } else {
                     setProfile(null);
+                    router.push("/login");
                 };
+
             } catch (error) {
                 console.log(error)
             }
         }
         checkUser()
-    }, [profile, setProfile])
+    }, [profile, setProfile, router])
 
     return <>{ children }</>
 }
