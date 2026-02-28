@@ -6,11 +6,8 @@ import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import { Profile } from "../../Types/types";
 
-interface ProfileDisplayProps {
-  profile: Profile;
-}
 
-export default function ProfileDisplay({ profile }: ProfileDisplayProps) {
+export default function ProfileDisplay({ profile }: { profile: Profile }) {
   return (
     <div
       className="flex justify-center items-center p-6 flex-1"

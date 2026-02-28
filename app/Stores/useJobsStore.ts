@@ -29,6 +29,16 @@ const useJobsStore = create<JobStore>((set) => ({
         const response = await fetch(`http://localhost:3002/api/job/${id}`)
         const data = await response.json()
         set({ job: data.job })
+    },
+    fetchProfileJobs: async (id) => {
+        try {
+            const response = await fetch(`http://localhost:3002/api/job/profile/${id}`)
+            const data = await response.json()
+            set({ jobs: data.job })
+            
+        } catch ( error ) {
+            console.log(error)
+        }
     }
 
 }));

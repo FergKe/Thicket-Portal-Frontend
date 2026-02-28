@@ -38,6 +38,7 @@ export type JobStore = {
     setJobs: (jobs: Job[]) => void;
     fetchJobs: () => Promise<void>
     fetchJob: (id: string) => Promise<void>
+    fetchProfileJobs: (id: string) => Promise<void>
 };
 
 

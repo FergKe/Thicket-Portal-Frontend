@@ -8,7 +8,6 @@ import ProfileDisplay from "./Components/ProfileDisplay";
 
 export default function Managers () {
     const profile = useProfileStore((state) => state.profile) as Profile
-    console.log(profile)
 
     return (
         <main
