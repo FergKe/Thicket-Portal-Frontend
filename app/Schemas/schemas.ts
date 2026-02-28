@@ -69,7 +69,7 @@ export const editProfileSchema = z.object({
     phoneNumber: z.string().min(10).max(15).optional().or(z.literal("")),
 }).refine((data) => data.username || data.phoneNumber, {
     message: "You must change at least one field",
-    path: ["userName"],
+    path: ["username"],
 });
 
 export type EditProfileData = z.infer<typeof editProfileSchema>;

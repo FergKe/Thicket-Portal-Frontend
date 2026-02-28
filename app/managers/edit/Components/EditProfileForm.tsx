@@ -15,6 +15,7 @@ export default function EditProfileForm() {
     const profile = useProfileStore((state) => state.profile);
     const setProfile = useProfileStore((state) => state.setProfile);
 
+
     const form = useForm<EditProfileData>({
         resolver: zodResolver(editProfileSchema),
         defaultValues: {
@@ -35,7 +36,17 @@ export default function EditProfileForm() {
     const onSubmit = async (data: EditProfileData) => {
         console.log("Edit profile form data:", data);
         try {
-            const response = await fetch("http://localhost:3002/api/user/profile", {
+            const id = profile?._id;
+            if (!id) {
+                throw new Error("Profile ID is missing");
+            }
+            Object.keys(data).forEach((key) => {
+                if (!data[key as keyof EditProfileData]) {
+                    delete data[key as keyof EditProfileData];
+                }
+            });
+            
+            const response = await fetch(`http://localhost:3002/api/user/manager/${id}`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",
