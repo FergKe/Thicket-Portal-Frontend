@@ -1,4 +1,6 @@
 "use client"
+
+
 import Image from "next/image";
 import thicketLogo from "../../public/thicketLogo.svg"
 import LoginPlanter from "./Components/LoginPlanter";

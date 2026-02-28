@@ -17,7 +17,6 @@ export default function RootLayout({
       <body>
         <AuthChecker>
           {children}
-
         </AuthChecker>
       </body>
     </html>
