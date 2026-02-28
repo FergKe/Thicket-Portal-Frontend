@@ -59,7 +59,7 @@ export default function ProfileDisplay({ profile }: ProfileDisplayProps) {
         </CardContent>
         <CardFooter>
           <Button asChild className="w-full">
-            <Link href="/managers/profile/edit">
+            <Link href="/managers/edit">
               Edit Profile
             </Link>
           </Button>
