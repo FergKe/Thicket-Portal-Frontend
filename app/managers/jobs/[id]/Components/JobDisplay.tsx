@@ -1,9 +1,10 @@
-import { Job } from "@/app/Types/types";
+import { type AggJob } from "@/app/Types/types";
 
 
-export default function JobDisplay ({job}:{job:Job}) {
-    const { teamLead, crew } = job;
-    const displayCrew = crew.filter((crewMember) => crewMember !== teamLead)
+export default function JobDisplay ({job}:{job:AggJob}) {
+    const { crew } = job;
+    const teamLead = crew.find((member) => member.role === "teamLead")
+    const displayCrew = crew.filter((crewMember) => crewMember.role === "planter")
     return (
         <div
             className="min-h-full px-6 mt-4 flex flex-col w-full"
@@ -23,11 +24,11 @@ export default function JobDisplay ({job}:{job:Job}) {
                 Description: { job.description }
             </p>
             <p>
-                Team Lead: { job.teamLead }
+                Team Lead: { teamLead?.username }
             </p>
             { displayCrew.map((crewMember) => (
-                <p key={crewMember}>
-                    Crew Member: { crewMember }
+                <p key={crewMember._id}>
+                    Crew Member: { crewMember.username }
                 </p>
 
             ))}

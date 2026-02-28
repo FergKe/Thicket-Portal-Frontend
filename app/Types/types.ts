@@ -14,13 +14,26 @@ export type Job = {
     dateCreated: Date,
     completedDate?: Date | null,
 };
+export type AggJob = {
+    _id: string,
+    jobName: string,
+    client: string,
+    location: string,
+    description: string,
+    crew: Planter[]
+    teamLead: string,
+    jobSheets: string[]
+    status: status
+    dateCreated: Date,
+    completedDate?: Date | null,
+};
 
 export type Jobs = {
     jobs: Job[]
 };
 
 export type JobStore = {
-    job: Job;
+    job: AggJob;
     jobs: Job[];
     setJobs: (jobs: Job[]) => void;
     fetchJobs: () => Promise<void>
