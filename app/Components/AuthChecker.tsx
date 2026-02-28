@@ -2,19 +2,22 @@
 
 import { useEffect } from "react";
 import useProfileStore from "../Stores/useProfileStore";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 
 
 export default function AuthChecker({ children }: { children: React.ReactNode }) {
     const profile = useProfileStore((state) => state.profile);
     const setProfile = useProfileStore((state) => state.setProfile);
     const router = useRouter()
+    const pathname = usePathname()
 
     useEffect(() => {
+        const publicRoutes = ["/login", "/signUp"];
+        const isPublicRoute = publicRoutes.some(route => pathname.startsWith(route));
+
         const checkUser = async () => {
             
-            if ( profile ) {
-                console.log("User is already logged in")
+            if ( profile || isPublicRoute ) {
                 return;
             }
             
@@ -26,11 +29,9 @@ export default function AuthChecker({ children }: { children: React.ReactNode })
                         "Content-Type": "application/json",
                     },
                 });
-                console.log(response)
 
                 if( response.ok ) {
                     const result = await response.json();
-                    console.log(result)
                     setProfile(result.profile);
                 } else {
                     setProfile(null);
@@ -42,7 +43,7 @@ export default function AuthChecker({ children }: { children: React.ReactNode })
             }
         }
         checkUser()
-    }, [profile, setProfile, router])
+    }, [profile, setProfile, router, pathname])
 
     return <>{ children }</>
 }

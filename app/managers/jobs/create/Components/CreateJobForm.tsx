@@ -66,8 +66,13 @@ export default function CreateJobForm () {
         }
     };
     const onSubmit = (data: CreateJobData) => {
-        data.teamLead = sortIds(data.teamLead, planterItems);
-        console.log(data);
+        try {
+            data.teamLead = sortIds(data.teamLead, planterItems);
+            console.log(data);
+
+        } catch ( error ) {
+            
+        }
     };
 
     return (
