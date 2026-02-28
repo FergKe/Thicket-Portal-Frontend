@@ -11,6 +11,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useEffect, useState } from "react"
 import { useForm, Controller } from "react-hook-form"
 import { PlanterItem, FilterPlanter } from "@/app/Types/types"
+import { useRouter } from "next/navigation"
 
 // This whole page need to made smaller and broken up into smaller components
 export default function CreateJobForm () {
@@ -18,6 +19,7 @@ export default function CreateJobForm () {
     const fetchPlanters = usePlanterStore((state) => state.fetchPlanters);
     const [planterItems, setPlanterItems] = useState<PlanterItem[]>([]);
     const Anchor = useComboboxAnchor()
+    const router = useRouter()
 
 
     useEffect(() => {
@@ -65,10 +67,24 @@ export default function CreateJobForm () {
             return "";
         }
     };
-    const onSubmit = (data: CreateJobData) => {
+    const onSubmit = async (data: CreateJobData) => {
         try {
             data.teamLead = sortIds(data.teamLead, planterItems);
             console.log(data);
+            const response = await fetch("http://localhost:3002/api/job/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            });
+            if ( !response.ok ) {
+                throw new Error("Error creating job");
+            }
+            // At some point will push this the job state
+            const job = await response.json();
+            console.log(job);
+            router.push("/managers/jobs");
 
         } catch ( error ) {
             
