@@ -124,3 +124,50 @@ export type ProfileStore = {
     clearProfile: () => void;
 };
 
+export type PlantsList = {
+    plantId: string;
+    plantName: string;
+    basePrice: number;
+    unsemi?: number;
+    compacted?: number;
+    organicMulch?: number;
+    jute?: number;
+    quantity: number;
+}
+
+export type NonPlantingTaskList = {
+    taskId: string;
+    taskName: string;
+    taskDescription: string;
+    timeStart: Date;
+    timeEnd: Date;
+}
+
+export type JobSheet = {
+    _id: string;
+    jobId: string;
+    planterId: string;
+    plants?: PlantsList[];
+    nonPlantingTask?: NonPlantingTaskList[]
+    notes: string;
+    dateCreated: Date;
+}
+
+export type JobSheetStore = {
+    jobSheet: JobSheet | null;
+    jobSheets: JobSheet[] | null;
+    setJobSheet: (jobSheet: JobSheet | null) => void;
+    fetchJobSheets: (id: string) => Promise<void>;
+}
+
+export type Task = {
+    _id: string;
+    taskName: string;
+    pricePerHour: number;
+};
+
+export type TaskStore = {
+    tasks: Task[];
+    setTasks: (tasks: Task[]) => void;
+    fetchTasks: () => Promise<void>;
+}

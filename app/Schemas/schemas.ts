@@ -73,3 +73,25 @@ export const editProfileSchema = z.object({
 });
 
 export type EditProfileData = z.infer<typeof editProfileSchema>;
+
+export const createJobSheetSchema = z.object({
+    plants: z.array(z.object({
+        plantName: z.string(),
+        plantId: z.string(),
+        unsemi: z.boolean(),
+        compacted: z.boolean(),
+        organicMulch: z.boolean(),
+        jute: z.boolean(),
+        quantity: z.coerce.number().min(1),
+    })).optional(),
+    nonPlantingTask: z.array(z.object({
+        taskName: z.string(),
+        taskId: z.string(),
+        taskDescription: z.string(),
+        timeStart: z.string(),
+        timeEnd: z.string(),
+    })).optional(),
+    notes: z.string()
+});
+
+export type CreateJobSheetData = z.infer<typeof createJobSheetSchema>;

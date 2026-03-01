@@ -49,7 +49,7 @@ export default function JobCard ({ jobs }: { jobs: Job[] }) {
                             size={"lg"}
                             asChild
                         >
-                            <Link href={`/managers/jobs/${job._id}`}>
+                            <Link href={`/planter/job/${job._id}`}>
                                 View Details
                             </Link>
                         </Button>
@@ -57,7 +57,7 @@ export default function JobCard ({ jobs }: { jobs: Job[] }) {
                             size={"lg"}
                             asChild
                         >
-                            <Link href={`/managers/jobs/${job._id}/JobSheet`}>
+                            <Link href={`/planter/job/${job._id}/jobsheet`}>
                                 Create Job Sheet
                             </Link>
                         </Button>

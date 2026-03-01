@@ -7,7 +7,7 @@ export default function Navbar () {
 
     return (
         <nav
-            className="flex flex-row items-center bg-primary justify-between sticky top-0 h-16 px-4"
+            className="flex flex-row items-center bg-primary justify-between sticky top-0 h-16 px-4 z-50"
         >
             <p
                 className="text-primary-foreground font-bold text-xl"
@@ -33,11 +33,6 @@ export default function Navbar () {
                 <DropdownMenuItem asChild>
                     <Link href="/planter">
                         Profile
-                    </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                    <Link href="/planter/jobs">
-                        Jobs
                     </Link>
                 </DropdownMenuItem>
             </DropdownMenuContent>
