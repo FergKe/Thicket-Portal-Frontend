@@ -8,7 +8,12 @@ const useJobSheetStore = create<JobSheetStore>((set) => ({
     setJobSheet: (jobSheet) => set({ jobSheet }),
     fetchJobSheets: async () => {
         try {
-            const response = await fetch(`http://localhost:3002/api/jobSheet/`);
+            const response = await fetch(`http://localhost:3002/api/jobSheet/`, {
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                credentials: "include"
+            });
             const data = await response.json();
             set({ jobSheets: data.jobSheets });
         } catch ( error ) {

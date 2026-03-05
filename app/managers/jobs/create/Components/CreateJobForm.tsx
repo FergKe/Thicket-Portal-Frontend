@@ -76,6 +76,7 @@ export default function CreateJobForm () {
                 headers: {
                     "Content-Type": "application/json"
                 },
+                credentials: "include",
                 body: JSON.stringify(data)
             });
             if ( !response.ok ) {

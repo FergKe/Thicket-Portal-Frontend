@@ -34,11 +34,11 @@ export default function SignUpForm () {
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify(data),
-                credentials: "include",
+                credentials: "include"
             });
             if (!response.ok) {
                 const error = await response.json();
-                throw new Error(error.message || "Sign upfailed");
+                throw new Error(error.message || "Sign up failed");
             }
             const result = await response.json();
             setProfile((result.user) as Profile);

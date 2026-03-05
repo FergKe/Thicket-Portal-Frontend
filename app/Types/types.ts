@@ -22,7 +22,7 @@ export type AggJob = {
     description: string,
     crew: Planter[]
     teamLead: string,
-    jobSheets: string[]
+    jobSheets: JobSheet[]
     status: status
     dateCreated: Date,
     completedDate?: Date | null,
@@ -125,22 +125,32 @@ export type ProfileStore = {
 };
 
 export type PlantsList = {
+    _id: string;
     plantId: string;
     plantName: string;
     basePrice: number;
-    unsemi?: number;
-    compacted?: number;
-    organicMulch?: number;
-    jute?: number;
+    unsemi?: boolean;
+    compacted?: boolean;
+    organicMulch?: boolean;
+    jute?: boolean;
     quantity: number;
 }
 
 export type NonPlantingTaskList = {
+    _id: string;
     taskId: string;
     taskName: string;
     taskDescription: string;
-    timeStart: Date;
-    timeEnd: Date;
+    timeStart: string;
+    timeEnd: string;
+}
+
+export type NonPlantingTaskForTLJS = {
+    taskId: string;
+    taskName: string;
+    taskDescription: string;
+    timeStart: string;
+    timeEnd: string;
 }
 
 export type JobSheet = {
@@ -153,12 +163,29 @@ export type JobSheet = {
     dateCreated: Date;
 }
 
+export type TLJobSheet = {
+    _id: string;
+    jobId: string;
+    planterId: string;
+    plants?: PlantsList[];
+    nonPlantingTask?: NonPlantingTaskList[]
+    notes: string[];
+    dateCreated: Date;
+}
+
 export type JobSheetStore = {
     jobSheet: JobSheet | null;
     jobSheets: JobSheet[] | null;
     setJobSheet: (jobSheet: JobSheet | null) => void;
     fetchJobSheets: (id: string) => Promise<void>;
 }
+
+export type TLJobSheetStore = {
+    tLJobSheet: TLJobSheet | null;
+    setTLJobSheet: (jobSheet: TLJobSheet | null) => void;
+    fetchTLJobSheets: (id: string) => Promise<void>;
+}
+
 
 export type Task = {
     _id: string;
@@ -170,4 +197,25 @@ export type TaskStore = {
     tasks: Task[];
     setTasks: (tasks: Task[]) => void;
     fetchTasks: () => Promise<void>;
+}
+
+export type CleanPlant = {
+    plantId: number;
+    plantName: string;
+    quantity: number;
+    unsemi: boolean;
+    compacted: boolean;
+    jute: boolean;
+    organicMulch: boolean;
+}
+
+export type CleanTask = {
+    nonPlantingTask: NonPlantingTaskList[] | undefined;
+}
+
+export type RegisteredProfile = {
+    _id: string
+    username: string
+    phoneNumber: string
+    role: "planter" | "teamLead" | "manager"
 }

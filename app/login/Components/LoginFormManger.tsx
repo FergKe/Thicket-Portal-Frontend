@@ -32,8 +32,8 @@ export default function LoginFormManager () {
                 headers: {
                     "Content-Type": "application/json",
                 },
-                credentials: "include",
                 body: JSON.stringify(data),
+                credentials: "include"
             });
             
             if (!response.ok) {
@@ -107,9 +107,9 @@ export default function LoginFormManager () {
                         type="button" 
                         variant="outline" 
                         className="w-full"
-                        onClick={() => console.log("Login with Google clicked")}
+                        onClick={() => router.push("/signUp")}
                     >
-                        Login with Google
+                        Sign Up
                     </Button>
                 </FieldGroup>
             </FieldSet>

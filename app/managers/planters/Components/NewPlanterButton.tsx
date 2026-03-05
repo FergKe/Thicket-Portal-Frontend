@@ -42,6 +42,7 @@ export default function NewPlanterButton () {
                 headers: {
                     "Content-Type": "application/json",
                 },
+                credentials: "include",
                 body: JSON.stringify(data),
             });
             const result = await sendEmail.json();

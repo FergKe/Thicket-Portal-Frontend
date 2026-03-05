@@ -10,8 +10,9 @@ const useProfileStore = create<ProfileStore>()(
             try {
                 const response = await fetch("http://localhost:3002/api/user/me/", {
                     headers: {
-                        "credentials": "include'"
-                    }
+                        "Content-Type": "application/json"
+                    },
+                    credentials: "include"
                 });
                 const data = await response.json();
                 

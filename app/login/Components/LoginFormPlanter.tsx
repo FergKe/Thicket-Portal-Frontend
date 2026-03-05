@@ -30,8 +30,8 @@ export default function LoginFormPlanter () {
                 headers: {
                     "Content-Type": "application/json",
                 },
-                credentials: "include",
                 body: JSON.stringify(data),
+                credentials: "include"
             });
            if (!response.ok) {
                 const error = await response.json();

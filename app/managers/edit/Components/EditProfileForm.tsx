@@ -10,10 +10,12 @@ import useProfileStore from "@/app/Stores/useProfileStore";
 import { Profile } from "@/app/Types/types";
 import { useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useRouter } from "next/navigation";
 
 export default function EditProfileForm() {
     const profile = useProfileStore((state) => state.profile);
     const setProfile = useProfileStore((state) => state.setProfile);
+    const router = useRouter()
 
 
     const form = useForm<EditProfileData>({
@@ -59,10 +61,12 @@ export default function EditProfileForm() {
 
             if (response.ok) {
                 setProfile(result.user as Profile);
-                alert("Profile updated successfully!");
             } else {
                 throw new Error(result.message || "Failed to update profile");
             }
+            
+            router.push("/managers")
+            
         } catch (error) {
             console.error("Error updating profile:", error);
             alert("Error updating profile.");

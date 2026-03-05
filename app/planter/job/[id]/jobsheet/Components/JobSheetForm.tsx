@@ -73,6 +73,7 @@ export default function JobSheetForm ({id}: {id: string}) {
                 headers: {
                     "Content-Type": "application/json"
                 },
+                credentials: "include",
                 body: JSON.stringify(jobSheet)
             });
             if ( !response.ok ) {

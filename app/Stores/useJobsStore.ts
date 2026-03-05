@@ -21,18 +21,33 @@ const useJobsStore = create<JobStore>((set) => ({
     jobs: [],
     setJobs: (jobs) => set({ jobs }),
     fetchJobs: async () => {
-        const response = await fetch("http://localhost:3002/api/job/")
+        const response = await fetch("http://localhost:3002/api/job/", {
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "include"
+        })
         const data = await response.json()
         set({ jobs: data.jobs })
     },
     fetchJob: async (id) => {
-        const response = await fetch(`http://localhost:3002/api/job/${id}`)
+        const response = await fetch(`http://localhost:3002/api/job/${id}`, {
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "include"
+        })
         const data = await response.json()
         set({ job: data.job })
     },
     fetchProfileJobs: async (id) => {
         try {
-            const response = await fetch(`http://localhost:3002/api/job/profile/${id}`)
+            const response = await fetch(`http://localhost:3002/api/job/profile/${id}`, {
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                credentials: "include"
+            })
             const data = await response.json()
             set({ jobs: data.job })
             

@@ -14,12 +14,22 @@ const usePlantStore = create<PlantStore>((set) => ({
     plantList: [],
     setPlantList: (plantList) => set({ plantList }),
     fetchPlants: async () => {
-        const response = await fetch("http://localhost:3002/api/plant/")
+        const response = await fetch("http://localhost:3002/api/plant/", {
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "include"
+        })
         const data = await response.json()
         set({ plantList: data.plants })
     },
     fetchPlant: async (id) => {
-        const response = await fetch(`http://localhost:3002/api/plant/${id}`)
+        const response = await fetch(`http://localhost:3002/api/plant/${id}`, {
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "include"
+        })
         const data = await response.json()
         set({ plant: data.plant })
     }

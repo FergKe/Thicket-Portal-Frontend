@@ -22,7 +22,11 @@ export default function JobDisplay({ job }: { job: AggJob }) {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <Label className="text-sm font-medium text-muted-foreground">Location</Label>
-                            <p className="text-lg font-semibold text-primary">{job.location}</p>
+                            <p
+                                className="text-lg font-semibold text-primary"
+                            >
+                                {job.location}
+                            </p>
                         </div>
                     </div>
 
